@@ -4,132 +4,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teste ton niveau en anglais américain avec THE AMERICAN ENGLISH CHALLENGE.">
-    <meta name="theme-color" content="#facc15">
-    <title>THE AMERICAN ENGLISH CHALLENGE</title>
+    <meta name="description"
+        content="Testez votre anglais américain avec FAST ENGLISH MINDSET. Deux quiz gratuits pour évaluer vos connaissances.">
+    <title>American English Challenge | FAST ENGLISH MINDSET</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <header class="site-header">
-        <a class="brand" href="#" aria-label="FAST ENGLISH MINDSET">
-            <span class="brand-mark">FE</span>
-            <span>FAST ENGLISH <strong>MINDSET</strong></span>
-        </a>
-        <span class="header-tag">ENGLISH • QUIZ • FUN</span>
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">F</span>
+            <div>
+                <h2>FAST ENGLISH MINDSET</h2>
+                <p>Learn. Practice. Speak naturally.</p>
+            </div>
+        </div>
+        <span class="free-label">FREE QUIZ</span>
     </header>
 
     <main class="container">
+
         <section class="hero">
-            <span class="eyebrow">ARE YOU READY?</span>
-            <h1>THE AMERICAN<br><span>ENGLISH CHALLENGE</span></h1>
+            <span class="eyebrow">AMERICAN ENGLISH CHALLENGE</span>
+            <h1>How good is your <span>American English?</span></h1>
             <p>
-                Teste tes connaissances et découvre si tu comprends
-                vraiment l'anglais américain du quotidien.
+                Testez vos connaissances avec deux quiz interactifs
+                inspirés de nos ebooks. Apprenez, progressez et découvrez
+                ce qui vous manque pour parler plus naturellement.
             </p>
-            <div class="hero-details">
-                <span>12 questions</span>
-                <span>Résultats immédiats</span>
-                <span>100 % fun</span>
+            <div class="hero-stats">
+                <div><strong>20</strong><span>Questions</span></div>
+                <div><strong>02</strong><span>Quiz gratuits</span></div>
+                <div><strong>100%</strong><span>Interactif</span></div>
             </div>
         </section>
 
-        <section class="quiz-card" id="quiz-card" aria-live="polite">
+        <section class="quiz-selection" id="selection">
+            <h2>Choose your challenge</h2>
+            <p class="section-description">Sélectionnez le quiz que vous souhaitez commencer.</p>
+
+            <div class="quiz-cards">
+
+                <article class="quiz-card">
+                    <div class="card-number">01</div>
+                    <span class="card-tag">EVERYDAY ENGLISH</span>
+                    <h3>Speak American English Naturally</h3>
+                    <p>
+                        Testez votre maîtrise des expressions américaines,
+                        des dialogues et des situations de la vie quotidienne.
+                    </p>
+                    <div class="card-info">
+                        <span>10 questions</span>
+                        <span>5 à 7 minutes</span>
+                    </div>
+                    <button class="primary-btn" onclick="startQuiz(0)">
+                        Start this quiz →
+                    </button>
+                </article>
+
+                <article class="quiz-card">
+                    <div class="card-number">02</div>
+                    <span class="card-tag">THINK IN ENGLISH</span>
+                    <h3>Real American English for Everyday Life</h3>
+                    <p>
+                        Évaluez votre capacité à penser en anglais,
+                        construire des phrases et communiquer naturellement.
+                    </p>
+                    <div class="card-info">
+                        <span>10 questions</span>
+                        <span>5 à 7 minutes</span>
+                    </div>
+                    <button class="primary-btn" onclick="startQuiz(1)">
+                        Start this quiz →
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="quiz-area hidden" id="quizArea">
+
             <div class="quiz-top">
-                <div>
-                    <p class="small-label">TON DÉFI</p>
-                    <h2>Choisis la bonne réponse</h2>
-                </div>
-                <span class="question-counter" id="question-counter">
-                    Question 1/12
-                </span>
+                <button class="back-btn" onclick="goHome()">← Back</button>
+                <span id="quizLabel">QUIZ 01</span>
             </div>
 
             <div class="progress-info">
-                <span>Progression</span>
-                <span id="progress-percent">0 %</span>
+                <span id="questionCounter">Question 1/10</span>
+                <span id="progressPercent">10%</span>
             </div>
 
-            <div class="progress-track" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0"
-                aria-valuemax="100" aria-valuenow="0" id="progress-track">
-                <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
             </div>
 
-            <div id="question-area">
-                <p class="question-number" id="question-number">QUESTION 01</p>
-                <h3 class="question-text" id="question-text"></h3>
+            <div class="question-card">
+                <span class="question-category" id="category"></span>
+                <h2 id="questionText"></h2>
 
                 <div class="answers" id="answers"></div>
 
-                <div class="feedback" id="feedback" hidden></div>
+                <div id="feedback" class="feedback hidden"></div>
 
-                <button class="primary-btn next-btn" id="next-btn" type="button" hidden>
-                    Question suivante →
+                <button id="nextButton" class="primary-btn next-btn hidden" onclick="nextQuestion()">
+                    Next question →
                 </button>
             </div>
 
-            <div class="result-area" id="result-area" hidden>
-                <div class="result-icon" aria-hidden="true">🏆</div>
-
-                <p class="small-label">TON RÉSULTAT</p>
-                <h2 id="result-title">Bravo !</h2>
-                <p class="result-description" id="result-description"></p>
-
-                <div class="score-circle">
-                    <span id="final-score">0/12</span>
-                    <small>POINTS</small>
-                </div>
-
-                <div class="score-details">
-                    <div>
-                        <strong id="correct-count">0</strong>
-                        <span>Bonnes réponses</span>
-                    </div>
-                    <div>
-                        <strong id="wrong-count">0</strong>
-                        <span>Mauvaises réponses</span>
-                    </div>
-                </div>
-
-                <div class="offer-card">
-                    <span class="offer-label">ENVIE D'ALLER PLUS LOIN ?</span>
-
-                    <h3>THE REAL AMERICAN ENGLISH CODE</h3>
-
-                    <p>
-                        Apprends à comprendre et utiliser l'anglais
-                        américain naturel dans les conversations
-                        de tous les jours.
-                    </p>
-
-                    <div class="offer-price" id="offer-price">
-                        3 685 FCFA
-                    </div>
-
-                    <a class="buy-btn" id="buy-btn" href="https://fast-english-mindset.mychariow.shop" target="_blank"
-                        rel="noopener noreferrer">
-                        Découvrir l'ebook →
-                    </a>
-                </div>
-
-                <div class="result-actions">
-                    <button class="secondary-btn" id="share-btn" type="button">
-                        Partager mon score
-                    </button>
-
-                    <button class="primary-btn" id="restart-btn" type="button">
-                        Recommencer le quiz
-                    </button>
-                </div>
-            </div>
         </section>
 
-        <p class="footer-note">
-            © <span id="current-year"></span>
-            FAST ENGLISH MINDSET — Learn real American English.
-        </p>
+        <section class="result-area hidden" id="resultArea">
+
+            <span class="eyebrow">CHALLENGE COMPLETED</span>
+            <h2 id="resultTitle">Your results</h2>
+
+            <div class="score-circle">
+                <strong id="finalScore">0/10</strong>
+                <span>YOUR SCORE</span>
+            </div>
+
+            <h3 id="resultMessage"></h3>
+            <p id="resultDescription"></p>
+
+            <div class="result-details">
+                <div>
+                    <strong id="correctAnswers">0</strong>
+                    <span>Correct answers</span>
+                </div>
+                <div>
+                    <strong id="wrongAnswers">0</strong>
+                    <span>Wrong answers</span>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <span class="recommendation-label">YOUR NEXT STEP</span>
+                <h3 id="recommendationTitle"></h3>
+                <p id="recommendationText"></p>
+
+                <a href="#" id="buyButton" class="primary-btn buy-btn" target="_blank" rel="noopener">
+                    Discover the ebook →
+                </a>
+            </div>
+
+            <button class="secondary-btn" onclick="restartQuiz()">
+                Try again
+            </button>
+
+            <button class="text-btn" onclick="goHome()">
+                Explore the other quiz
+            </button>
+
+        </section>
+
     </main>
+
+    <footer>
+        <h3>FAST ENGLISH MINDSET</h3>
+        <p>Learn American English. Build confidence. Speak naturally.</p>
+        <p class="copyright">© 2026 FAST ENGLISH MINDSET. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 
 </html>

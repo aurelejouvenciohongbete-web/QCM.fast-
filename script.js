@@ -1,437 +1,646 @@
 
 "use strict";
 
-const CONFIG = Object.freeze({
-    productName: "THE REAL AMERICAN ENGLISH CODE",
-    productPrice: "3 685 FCFA",
-    productUrl: "https://fast-english-mindset.mychariow.shop"
-});
+// ==========================================
+// CONFIGURATION DES LIENS CHARIOW
+// ==========================================
 
-const questions = [
-    {
-        question: 'Que signifie l’expression "Long time no see!" ?',
-        answers: [
-            "Je ne veux plus te voir.",
-            "Ça fait longtemps qu’on ne s’est pas vus.",
-            "Je te vois demain.",
-            "À bientôt."
-        ],
-        correct: 1,
-        explanation: '"Long time no see!" est une expression familière américaine utilisée pour saluer quelqu’un qu’on n’a pas vu depuis longtemps.'
-    },
-    {
-        question: 'Comment répondre naturellement à "How’s your day going?" ?',
-        answers: [
-            "It’s going pretty well, thanks!",
-            "I am 24 years.",
-            "I go to my house.",
-            "Yesterday was Monday."
-        ],
-        correct: 0,
-        explanation: '"It’s going pretty well, thanks!" signifie : « Ma journée se passe plutôt bien, merci ! »'
-    },
-    {
-        question: 'Que signifie "I just got caught up with stuff." ?',
-        answers: [
-            "Je viens de tomber.",
-            "J’ai oublié quelque chose.",
-            "J’ai été pris par différentes choses.",
-            "Je viens de rentrer."
-        ],
-        correct: 2,
-        explanation: '"I got caught up with stuff" signifie qu’on a été occupé ou accaparé par différentes choses.'
-    },
-    {
-        question: 'Quand un Américain dit "I’m drowning in work!", que veut-il dire ?',
-        answers: [
-            "Je travaille dans une piscine.",
-            "Je suis débordé de travail.",
-            "Je cherche du travail.",
-            "Je déteste mon travail."
-        ],
-        correct: 1,
-        explanation: 'C’est une expression imagée qui signifie qu’on a énormément de travail.'
-    },
-    {
-        question: 'Que signifie "I’m down!" dans une conversation informelle ?',
-        answers: [
-            "Je suis triste.",
-            "Je suis fatigué.",
-            "Je suis en bas.",
-            "Je suis partant !"
-        ],
-        correct: 3,
-        explanation: '"I’m down!" est une expression familière qui signifie « Je suis partant ! ». Question bonus de vocabulaire.'
-    },
-    {
-        question: 'Quelle phrase signifie : « En fait, je passe une très bonne journée » ?',
-        answers: [
-            "I am having yesterday.",
-            "I actually good day.",
-            "I’m actually having a really good day.",
-            "I have a day before."
-        ],
-        correct: 2,
-        explanation: '"I’m actually having a really good day" signifie qu’on passe une très bonne journée.'
-    },
-    {
-        question: 'Que signifie "I’ve been feeling a bit down lately." ?',
-        answers: [
-            "Je me sens un peu triste ces derniers temps.",
-            "Je suis tombé récemment.",
-            "Je me sens très énergique.",
-            "Je suis en retard aujourd’hui."
-        ],
-        correct: 0,
-        explanation: '"Feeling down" signifie se sentir triste ou avoir le moral bas. "Lately" signifie « ces derniers temps ».'
-    },
-    {
-        question: 'Que signifie "I used to play football every day." ?',
-        answers: [
-            "Je vais jouer au football demain.",
-            "Je joue au football maintenant.",
-            "Je n’ai jamais joué au football.",
-            "Avant, je jouais au football tous les jours."
-        ],
-        correct: 3,
-        explanation: '"Used to" sert à parler d’une habitude passée qui n’est généralement plus d’actualité.'
-    },
-    {
-        question: 'Que signifie "What are your career goals?" ?',
-        answers: [
-            "Quel est ton âge ?",
-            "Quels sont tes objectifs professionnels ?",
-            "Où habites-tu ?",
-            "Quel est ton métier préféré ?"
-        ],
-        correct: 1,
-        explanation: '"Career goals" désigne les objectifs professionnels ou les ambitions de carrière.'
-    },
-    {
-        question: 'Quelle est la meilleure traduction de "Actions speak louder than words" ?',
-        answers: [
-            "Les actions parlent très fort.",
-            "Les mots sont plus importants que les actes.",
-            "Les actes sont plus révélateurs que les paroles.",
-            "Il faut parler plus fort."
-        ],
-        correct: 2,
-        explanation: 'Ce proverbe signifie que les actes ont plus de valeur que les simples paroles.'
-    },
-    {
-        question: 'Dans une conversation, que signifie "By the way..." ?',
-        answers: [
-            "Au fait...",
-            "À demain...",
-            "Sur le chemin...",
-            "De cette manière..."
-        ],
-        correct: 0,
-        explanation: '"By the way" permet d’introduire une information supplémentaire ou de changer légèrement de sujet.'
-    },
-    {
-        question: 'Quelle phrase signifie correctement « J’ai 24 ans » ?',
-        answers: [
-            "I have 24 years.",
-            "I am 24 years.",
-            "I have 24 old.",
-            "I am 24 years old."
-        ],
-        correct: 3,
-        explanation: 'En anglais, on utilise "I am" pour exprimer son âge : "I am 24 years old."'
-    }
-];
+// Remplace ces deux liens par les véritables liens
+// de vente de tes produits sur Chariow.
 
-// Récupération des éléments HTML
-const elements = {
-    quizCard: document.getElementById("quiz-card"),
-    questionCounter: document.getElementById("question-counter"),
-    progressPercent: document.getElementById("progress-percent"),
-    progressFill: document.getElementById("progress-fill"),
-    progressTrack: document.getElementById("progress-track"),
-    questionArea: document.getElementById("question-area"),
-    questionNumber: document.getElementById("question-number"),
-    questionText: document.getElementById("question-text"),
-    answers: document.getElementById("answers"),
-    feedback: document.getElementById("feedback"),
-    nextButton: document.getElementById("next-btn"),
-    resultArea: document.getElementById("result-area"),
-    finalScore: document.getElementById("final-score"),
-    resultTitle: document.getElementById("result-title"),
-    resultDescription: document.getElementById("result-description"),
-    correctCount: document.getElementById("correct-count"),
-    wrongCount: document.getElementById("wrong-count"),
-    offerPrice: document.getElementById("offer-price"),
-    buyButton: document.getElementById("buy-btn"),
-    shareButton: document.getElementById("share-btn"),
-    restartButton: document.getElementById("restart-btn"),
-    currentYear: document.getElementById("current-year")
+const PRODUCT_LINKS = {
+    speak: "https://fast-english-mindset.mychariow.shop",
+    real: "https://fast-english-mindset.mychariow.shop"
 };
 
-// Vérification des éléments indispensables
-for (const [name, element] of Object.entries(elements)) {
-    if (!element) {
-        throw new Error(`Élément HTML manquant : ${name}`);
+// ==========================================
+// BASE DE DONNEES DES DEUX QUIZ
+// ==========================================
+
+const quizzes = [
+
+    // ======================================
+    // QUIZ 1 : SPEAK AMERICAN ENGLISH NATURALLY
+    // ======================================
+
+    {
+        title: "Speak American English Naturally",
+        label: "QUIZ 01",
+        productLink: PRODUCT_LINKS.speak,
+
+        questions: [
+
+            {
+                category: "GREETINGS",
+                question: "What does the expression 'What's up?' mean?",
+                answers: [
+                    "Qu'est-ce qui se passe ? / Quoi de neuf ?",
+                    "Où vas-tu ?",
+                    "Quelle heure est-il ?",
+                    "Que veux-tu acheter ?"
+                ],
+                correct: 0,
+                explanation: "'What's up?' est une expression informelle américaine utilisée pour saluer quelqu'un et demander des nouvelles."
+            },
+
+            {
+                category: "INTRODUCTIONS",
+                question: "Someone says: 'Nice to meet you!' What is the most natural reply?",
+                answers: [
+                    "See you tomorrow!",
+                    "Nice to meet you too!",
+                    "I'm going home.",
+                    "What time is it?"
+                ],
+                correct: 1,
+                explanation: "'Nice to meet you too!' signifie également enchanté(e) de te rencontrer."
+            },
+
+            {
+                category: "EVERYDAY EXPRESSIONS",
+                question: "What does 'No worries' mean in everyday American English?",
+                answers: [
+                    "Je suis inquiet.",
+                    "Je ne sais pas.",
+                    "Pas de souci.",
+                    "Je suis fatigué."
+                ],
+                correct: 2,
+                explanation: "'No worries' est une expression naturelle qui signifie pas de souci ou ce n'est pas grave."
+            },
+
+            {
+                category: "ORDERING COFFEE",
+                question: "You want to order a coffee politely. Which sentence is the best choice?",
+                answers: [
+                    "Give me coffee!",
+                    "I take coffee now!",
+                    "Coffee, immediately!",
+                    "Can I get a coffee, please?"
+                ],
+                correct: 3,
+                explanation: "'Can I get a coffee, please?' est une manière naturelle et polie de commander."
+            },
+
+            {
+                category: "DIRECTIONS",
+                question: "What does 'Take a left' mean?",
+                answers: [
+                    "Tournez à gauche.",
+                    "Continuez tout droit.",
+                    "Tournez à droite.",
+                    "Faites demi-tour."
+                ],
+                correct: 0,
+                explanation: "'Take a left' signifie tourner à gauche. 'Take a right' signifie tourner à droite."
+            },
+
+            {
+                category: "MONEY",
+                question: "In American informal English, what does 'Twenty bucks' mean?",
+                answers: [
+                    "Vingt euros.",
+                    "Vingt dollars.",
+                    "Vingt billets de banque.",
+                    "Vingt centimes."
+                ],
+                correct: 1,
+                explanation: "'Buck' est un terme informel américain utilisé pour désigner un dollar."
+            },
+
+            {
+                category: "TIME",
+                question: "What time is 'a quarter past five'?",
+                answers: [
+                    "5:30",
+                    "4:45",
+                    "5:15",
+                    "5:45"
+                ],
+                correct: 2,
+                explanation: "'A quarter past five' signifie cinq heures quinze, soit un quart d'heure après cinq heures."
+            },
+
+            {
+                category: "WEATHER",
+                question: "What does 'It's pouring outside' mean?",
+                answers: [
+                    "Il fait très chaud.",
+                    "Il neige dehors.",
+                    "Il y a beaucoup de vent.",
+                    "Il pleut des cordes."
+                ],
+                correct: 3,
+                explanation: "'It's pouring' signifie qu'il pleut très fort."
+            },
+
+            {
+                category: "MAKING PLANS",
+                question: "Your friend says: 'Saturday works for me.' What does that mean?",
+                answers: [
+                    "Samedi me convient.",
+                    "Je travaille samedi.",
+                    "Samedi est difficile.",
+                    "Je ne suis pas disponible samedi."
+                ],
+                correct: 0,
+                explanation: "'Saturday works for me' signifie que samedi est un jour qui convient à ton interlocuteur."
+            },
+
+            {
+                category: "CONTRACTIONS",
+                question: "What is the standard full form of 'gonna'?",
+                answers: [
+                    "Going over",
+                    "Going to",
+                    "Got to",
+                    "Gone away"
+                ],
+                correct: 1,
+                explanation: "'Gonna' est une contraction orale informelle de 'going to', généralement utilisée pour parler du futur."
+            }
+
+        ]
+    },
+
+    // ======================================
+    // QUIZ 2 : REAL AMERICAN ENGLISH FOR EVERYDAY LIFE
+    // ======================================
+
+    {
+        title: "Real American English for Everyday Life",
+        label: "QUIZ 02",
+        productLink: PRODUCT_LINKS.real,
+
+        questions: [
+
+            {
+                category: "NATURAL EXPRESSIONS",
+                question: "Which expression is a natural way to say that you are having a very good day?",
+                answers: [
+                    "I am day very good.",
+                    "My day is much happy.",
+                    "It's been a great day so far.",
+                    "I have a goodly day."
+                ],
+                correct: 2,
+                explanation: "'It's been a great day so far' est une expression naturelle pour dire que ta journée se passe très bien jusqu'ici."
+            },
+
+            {
+                category: "THINK IN ENGLISH",
+                question: "What is the main problem with translating every sentence mentally from French into English?",
+                answers: [
+                    "It makes you speak too quickly.",
+                    "It can slow down your responses and interrupt fluency.",
+                    "It automatically improves your pronunciation.",
+                    "It eliminates the need to learn vocabulary."
+                ],
+                correct: 1,
+                explanation: "La traduction mentale permanente ralentit la production des phrases et peut interrompre le fil d'une conversation."
+            },
+
+            {
+                category: "COLLOCATIONS",
+                question: "Which expression is the natural English collocation?",
+                answers: [
+                    "Do a mistake",
+                    "Make a photo",
+                    "Do a photograph",
+                    "Make a mistake"
+                ],
+                correct: 3,
+                explanation: "On dit 'make a mistake', et non 'do a mistake'. C'est une collocation anglaise naturelle."
+            },
+
+            {
+                category: "DAILY ROUTINES",
+                question: "How do you naturally say 'Je prends une douche' in English?",
+                answers: [
+                    "I take a shower.",
+                    "I make a shower.",
+                    "I do a shower.",
+                    "I get a showering."
+                ],
+                correct: 0,
+                explanation: "'Take a shower' est l'expression courante pour dire prendre une douche."
+            },
+
+            {
+                category: "FREQUENCY ADVERBS",
+                question: "Which sentence correctly uses the adverb 'always'?",
+                answers: [
+                    "I eat always breakfast.",
+                    "I always eat breakfast.",
+                    "Always I breakfast eat.",
+                    "I eat breakfast always do."
+                ],
+                correct: 1,
+                explanation: "Dans cette phrase, 'always' se place avant le verbe principal 'eat'."
+            },
+
+            {
+                category: "PERSONAL INFORMATION",
+                question: "Which sentence correctly expresses your age in English?",
+                answers: [
+                    "I have 24 years.",
+                    "I am have 24.",
+                    "I am 24 years old.",
+                    "I have 24 years old."
+                ],
+                correct: 2,
+                explanation: "En anglais, on utilise le verbe 'to be' pour exprimer son âge : 'I am 24 years old'."
+            },
+
+            {
+                category: "PAST HABITS",
+                question: "What does 'I used to play football every day' express?",
+                answers: [
+                    "Je vais jouer au football tous les jours.",
+                    "Je suis en train de jouer au football.",
+                    "Je joue actuellement tous les jours.",
+                    "J'avais l'habitude de jouer au football tous les jours."
+                ],
+                correct: 3,
+                explanation: "'Used to + verb' permet de parler d'une habitude passée qui n'est généralement plus actuelle."
+            },
+
+            {
+                category: "EXPRESSING OPINIONS",
+                question: "Which expression is appropriate for disagreeing politely?",
+                answers: [
+                    "I see it differently.",
+                    "You know nothing.",
+                    "You're completely stupid.",
+                    "Your opinion is useless."
+                ],
+                correct: 0,
+                explanation: "'I see it differently' permet d'exprimer un désaccord sans attaquer personnellement son interlocuteur."
+            },
+
+            {
+                category: "BUILDING FLUENCY",
+                question: "You forget an English word during a conversation. According to the book, what should you do?",
+                answers: [
+                    "Stop talking immediately.",
+                    "Describe the word using other words.",
+                    "Apologize repeatedly.",
+                    "Translate the entire conversation into French."
+                ],
+                correct: 1,
+                explanation: "La circumlocution consiste à décrire un mot oublié avec d'autres mots pour maintenir la communication."
+            },
+
+            {
+                category: "90-DAY ACTION PLAN",
+                question: "What is the main objective of the first 30 days in the 90-day plan?",
+                answers: [
+                    "Speak perfectly without mistakes.",
+                    "Stop learning new vocabulary.",
+                    "Reduce French translation habits and start thinking in English.",
+                    "Memorize an entire English dictionary."
+                ],
+                correct: 2,
+                explanation: "Les 30 premiers jours servent à réduire la traduction mentale et à commencer à penser directement en anglais."
+            }
+
+        ]
     }
-}
 
-// Vérification des questions
-if (!Array.isArray(questions) || questions.length === 0) {
-    throw new Error("Aucune question disponible.");
-}
+];
 
-for (const question of questions) {
-    if (
-        typeof question.question !== "string" ||
-        !Array.isArray(question.answers) ||
-        question.answers.length < 2 ||
-        !Number.isInteger(question.correct) ||
-        question.correct < 0 ||
-        question.correct >= question.answers.length
-    ) {
-        throw new Error("Une question du quiz est mal configurée.");
-    }
-}
+// ==========================================
+// VARIABLES DU QUIZ
+// ==========================================
 
-// État du quiz
+let currentQuiz = 0;
 let currentQuestion = 0;
 let score = 0;
-let hasAnswered = false;
+let answered = false;
 
-// Configuration de l'offre
-elements.offerPrice.textContent = CONFIG.productPrice;
-elements.buyButton.href = CONFIG.productUrl;
-elements.currentYear.textContent = new Date().getFullYear();
+// ==========================================
+// ELEMENTS HTML
+// ==========================================
 
-// Afficher une question
-function displayQuestion() {
-    const question = questions[currentQuestion];
+const selection = document.getElementById("selection");
+const quizArea = document.getElementById("quizArea");
+const resultArea = document.getElementById("resultArea");
 
-    hasAnswered = false;
+const quizLabel = document.getElementById("quizLabel");
+const questionCounter = document.getElementById("questionCounter");
+const progressPercent = document.getElementById("progressPercent");
+const progressBar = document.getElementById("progressBar");
 
-    elements.questionCounter.textContent =
-        `Question ${currentQuestion + 1}/${questions.length}`;
+const category = document.getElementById("category");
+const questionText = document.getElementById("questionText");
+const answersContainer = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+const nextButton = document.getElementById("nextButton");
 
-    elements.questionNumber.textContent =
-        `QUESTION ${String(currentQuestion + 1).padStart(2, "0")}`;
+// ==========================================
+// DEMARRER UN QUIZ
+// ==========================================
 
-    elements.questionText.textContent = question.question;
+function startQuiz(index) {
 
-    elements.answers.replaceChildren();
-    elements.feedback.replaceChildren();
-    elements.feedback.hidden = true;
-    elements.nextButton.hidden = true;
-
-    question.answers.forEach((answer, index) => {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "answer-btn";
-        button.textContent = answer;
-        button.setAttribute("aria-label", answer);
-
-        button.addEventListener("click", () => {
-            selectAnswer(index);
-        });
-
-        elements.answers.appendChild(button);
-    });
-
-    updateProgress();
-}
-
-// Mise à jour de la progression
-function updateProgress() {
-    const percentage = Math.round(
-        (currentQuestion / questions.length) * 100
-    );
-
-    elements.progressPercent.textContent = `${percentage}%`;
-    elements.progressFill.style.width = `${percentage}%`;
-    elements.progressTrack.setAttribute("aria-valuenow", percentage);
-}
-
-// Vérifier la réponse
-function selectAnswer(selectedIndex) {
-    if (hasAnswered) {
+    if (index !== 0 && index !== 1) {
         return;
     }
 
-    hasAnswered = true;
+    currentQuiz = index;
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
 
-    const question = questions[currentQuestion];
-    const buttons = elements.answers.querySelectorAll(".answer-btn");
-    const isCorrect = selectedIndex === question.correct;
+    selection.classList.add("hidden");
+    resultArea.classList.add("hidden");
+    quizArea.classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    quizLabel.textContent = quizzes[currentQuiz].label;
+
+    displayQuestion();
+}
+
+// ==========================================
+// AFFICHER UNE QUESTION
+// ==========================================
+
+function displayQuestion() {
+
+    const quiz = quizzes[currentQuiz];
+    const q = quiz.questions[currentQuestion];
+
+    answered = false;
+
+    const total = quiz.questions.length;
+    const number = currentQuestion + 1;
+    const percentage = Math.round((number / total) * 100);
+
+    questionCounter.textContent = `Question ${number}/${total}`;
+
+    progressPercent.textContent = `${percentage}%`;
+    progressBar.style.width = `${percentage}%`;
+
+    category.textContent = q.category;
+    questionText.textContent = q.question;
+
+    answersContainer.innerHTML = "";
+
+    feedback.classList.add("hidden");
+    nextButton.classList.add("hidden");
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${answer}`;
+
+        button.addEventListener("click", () => {
+            checkAnswer(index);
+        });
+
+        answersContainer.appendChild(button);
+
+    });
+
+}
+
+// ==========================================
+// VERIFIER LA REPONSE
+// ==========================================
+
+function checkAnswer(selectedIndex) {
+
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    const q = quizzes[currentQuiz].questions[currentQuestion];
+
+    const buttons = answersContainer.querySelectorAll(".answer-btn");
+
+    const isCorrect = selectedIndex === q.correct;
 
     if (isCorrect) {
         score++;
     }
 
     buttons.forEach((button, index) => {
+
         button.disabled = true;
 
-        if (index === question.correct) {
+        if (index === q.correct) {
             button.classList.add("correct");
         }
 
         if (index === selectedIndex && !isCorrect) {
             button.classList.add("wrong");
         }
+
     });
 
-    const title = document.createElement("strong");
-    title.textContent = isCorrect
-        ? "Bonne réponse ! 🎉"
-        : "Pas tout à fait !";
+    feedback.classList.remove("hidden");
 
-    const explanation = document.createElement("p");
-    explanation.textContent = question.explanation;
+    if (isCorrect) {
 
-    elements.feedback.replaceChildren(title, explanation);
-    elements.feedback.hidden = false;
+        feedback.innerHTML = `
+            <strong>✓ Excellent! Correct answer.</strong>
+            ${q.explanation}
+        `;
 
-    elements.nextButton.textContent =
-        currentQuestion === questions.length - 1
-            ? "Voir mes résultats →"
-            : "Question suivante →";
+    } else {
 
-    elements.nextButton.hidden = false;
-    elements.nextButton.focus();
+        feedback.innerHTML = `
+            <strong>✗ Not quite! Let's learn.</strong>
+            ${q.explanation}
+        `;
+
+    }
+
+    nextButton.classList.remove("hidden");
+
+    if (currentQuestion === quizzes[currentQuiz].questions.length - 1) {
+        nextButton.textContent = "See my results →";
+    } else {
+        nextButton.textContent = "Next question →";
+    }
+
 }
 
-// Passer à la question suivante
+// ==========================================
+// QUESTION SUIVANTE
+// ==========================================
+
 function nextQuestion() {
-    if (!hasAnswered) {
+
+    if (!answered) {
         return;
     }
 
     currentQuestion++;
 
-    if (currentQuestion < questions.length) {
+    if (currentQuestion < quizzes[currentQuiz].questions.length) {
+
         displayQuestion();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
     } else {
+
         showResults();
+
     }
+
 }
 
-// Afficher les résultats
+// ==========================================
+// AFFICHER LES RESULTATS
+// ==========================================
+
 function showResults() {
-    elements.questionArea.hidden = true;
-    elements.resultArea.hidden = false;
 
-    const wrongAnswers = questions.length - score;
+    quizArea.classList.add("hidden");
+    resultArea.classList.remove("hidden");
 
-    elements.finalScore.textContent =
-        `${score}/${questions.length}`;
+    const quiz = quizzes[currentQuiz];
 
-    elements.correctCount.textContent = score;
-    elements.wrongCount.textContent = wrongAnswers;
+    const total = quiz.questions.length;
+    const wrong = total - score;
 
-    elements.progressPercent.textContent = "100%";
-    elements.progressFill.style.width = "100%";
-    elements.progressTrack.setAttribute("aria-valuenow", "100");
+    const percentage = (score / total) * 100;
 
-    if (score === questions.length) {
-        elements.resultTitle.textContent = "Excellent ! 🏆";
-        elements.resultDescription.textContent =
-            "Score parfait ! Tu maîtrises très bien ces expressions.";
-    } else if (score >= 9) {
-        elements.resultTitle.textContent = "Très bon travail ! 🔥";
-        elements.resultDescription.textContent =
-            "Tu as de bonnes bases. Continue à pratiquer pour progresser encore.";
-    } else if (score >= 6) {
-        elements.resultTitle.textContent = "Pas mal du tout ! 💪";
-        elements.resultDescription.textContent =
-            "Tu connais déjà plusieurs expressions. Il te reste encore des choses à découvrir.";
+    document.getElementById("resultTitle").textContent =
+        "Your results";
+
+    document.getElementById("finalScore").textContent =
+        `${score}/${total}`;
+
+    document.getElementById("correctAnswers").textContent =
+        score;
+
+    document.getElementById("wrongAnswers").textContent =
+        wrong;
+
+    const message = document.getElementById("resultMessage");
+    const description = document.getElementById("resultDescription");
+
+    if (percentage === 100) {
+
+        message.textContent = "Outstanding performance!";
+
+        description.textContent =
+            "Excellent travail ! Tu maîtrises les notions évaluées dans ce quiz. Continue à pratiquer pour consolider tes acquis.";
+
+    } else if (percentage >= 80) {
+
+        message.textContent = "Great job!";
+
+        description.textContent =
+            "Tu possèdes de bonnes connaissances. Quelques points méritent encore d'être approfondis.";
+
+    } else if (percentage >= 60) {
+
+        message.textContent = "Good progress!";
+
+        description.textContent =
+            "Tu as déjà de bonnes bases, mais il reste des expressions et des structures à travailler.";
+
+    } else if (percentage >= 40) {
+
+        message.textContent = "Keep learning!";
+
+        description.textContent =
+            "Tu es sur la bonne voie. Il est temps de renforcer ton vocabulaire et tes réflexes en anglais.";
+
     } else {
-        elements.resultTitle.textContent = "C'est le début ! 🚀";
-        elements.resultDescription.textContent =
-            "Ne te décourage pas. Chaque erreur est une occasion d'apprendre.";
+
+        message.textContent = "Your journey starts here!";
+
+        description.textContent =
+            "Ce résultat révèle plusieurs notions à travailler. C'est justement une bonne occasion de progresser avec une méthode structurée.";
+
     }
 
-    elements.resultArea.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    // Recommandation commerciale
+
+    const recommendationTitle =
+        document.getElementById("recommendationTitle");
+
+    const recommendationText =
+        document.getElementById("recommendationText");
+
+    const buyButton =
+        document.getElementById("buyButton");
+
+    if (currentQuiz === 0) {
+
+        recommendationTitle.textContent =
+            "Speak American English Naturally";
+
+        recommendationText.textContent =
+            "Découvre 50 histoires illustrées pour apprendre à utiliser l'anglais américain dans les conversations, les situations quotidiennes, les études, le travail et les voyages.";
+
+    } else {
+
+        recommendationTitle.textContent =
+            "Real American English for Everyday Life";
+
+        recommendationText.textContent =
+            "Découvre une méthode pratique pour réduire la traduction mentale, développer tes réflexes en anglais et communiquer plus naturellement au quotidien.";
+
+    }
+
+    buyButton.href = quiz.productLink;
+
+    buyButton.textContent = "Discover the ebook →";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
+
 }
 
-// Recommencer le quiz
+// ==========================================
+// RECOMMENCER LE QUIZ
+// ==========================================
+
 function restartQuiz() {
+
+    startQuiz(currentQuiz);
+
+}
+
+// ==========================================
+// RETOUR A L'ACCUEIL
+// ==========================================
+
+function goHome() {
+
+    quizArea.classList.add("hidden");
+    resultArea.classList.add("hidden");
+    selection.classList.remove("hidden");
+
     currentQuestion = 0;
     score = 0;
-    hasAnswered = false;
+    answered = false;
 
-    elements.resultArea.hidden = true;
-    elements.questionArea.hidden = false;
-
-    displayQuestion();
-
-    elements.quizCard.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
+
 }
-
-// Partager le résultat
-async function shareResult() {
-    const message =
-        `J'ai obtenu ${score}/${questions.length} au quiz THE AMERICAN ENGLISH CHALLENGE de FAST ENGLISH MINDSET ! Et toi, quel sera ton score ?`;
-
-    const shareData = {
-        title: "THE AMERICAN ENGLISH CHALLENGE",
-        text: message,
-        url: CONFIG.productUrl
-    };
-
-    if (navigator.share) {
-        try {
-            await navigator.share(shareData);
-            return;
-        } catch (error) {
-            if (error.name === "AbortError") {
-                return;
-            }
-        }
-    }
-
-    try {
-        await copyText(`${message}\n${CONFIG.productUrl}`);
-
-        elements.shareButton.textContent = "Résultat copié !";
-    } catch (error) {
-        window.prompt("Copie ton résultat :", message);
-    }
-}
-
-// Copier du texte
-async function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
-    }
-
-    const textarea = document.createElement("textarea");
-
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.left = "-9999px";
-
-    document.body.appendChild(textarea);
-    textarea.select();
-
-    const copied = document.execCommand("copy");
-    textarea.remove();
-
-    if (!copied) {
-        throw new Error("Impossible de copier le texte.");
-    }
-}
-
-// Événements
-elements.nextButton.addEventListener("click", nextQuestion);
-elements.restartButton.addEventListener("click", restartQuiz);
-elements.shareButton.addEventListener("click", shareResult);
-
-// Initialisation
-displayQuestion();
